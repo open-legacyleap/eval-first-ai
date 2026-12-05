@@ -6,7 +6,7 @@ description: Record a decision as an ADR and update the requirements in the same
 # Record a decision
 
 Template: `docs/adr/0000-template.md` (or `${CLAUDE_PLUGIN_ROOT}/templates/docs/adr/0000-template.md`).
-Principles: `${CLAUDE_PLUGIN_ROOT}/PRINCIPLES.md` section 4.
+Principles: `${CLAUDE_PLUGIN_ROOT}/PRINCIPLES.md` section 8.
 
 1. **Find the requirement** the change touches, and read its *Why*.
 2. **Never weaken a requirement silently.** If the change departs from one, stop and add it to

@@ -5,7 +5,7 @@ description: Choose the metrics for an AI system from its business outcome - rea
 
 # Choose the metrics
 
-Principles: `${CLAUDE_PLUGIN_ROOT}/PRINCIPLES.md` section 1 ("Choosing the metrics") and section 2.
+Principles: `${CLAUDE_PLUGIN_ROOT}/PRINCIPLES.md` section 2, with sections 1 and 3.
 
 1. **Start from the outcome.** Read `docs/approach.md` section 1. If the business outcome, the
    decision or the costly error is missing, ask for them first; don't choose metrics without them.

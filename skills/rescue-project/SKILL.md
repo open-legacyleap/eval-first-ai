@@ -5,7 +5,7 @@ description: Turn around an AI project that is struggling - an as-is deep dive f
 
 # Rescue a struggling AI project
 
-Principles: `${CLAUDE_PLUGIN_ROOT}/PRINCIPLES.md` section 14, with sections 1 and 2.
+Principles: `${CLAUDE_PLUGIN_ROOT}/PRINCIPLES.md` section 18, with sections 1 to 4.
 
 1. **As-is deep dive before opinions.** Reproduce the pipeline end to end. Map the real flow from
    the code, not the docs. List the gaps, each with evidence (a failing case, a log line, a

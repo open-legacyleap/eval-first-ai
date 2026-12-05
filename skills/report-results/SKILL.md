@@ -6,7 +6,7 @@ description: Write a summary of evaluation results in an honest, reviewable form
 # Report results
 
 Numbers come from the run records or a recompute script, never from memory. Principles:
-`${CLAUDE_PLUGIN_ROOT}/PRINCIPLES.md` section 2.
+`${CLAUDE_PLUGIN_ROOT}/PRINCIPLES.md` sections 3 and 5.
 
 ## Structure
 

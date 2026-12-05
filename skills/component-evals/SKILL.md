@@ -5,8 +5,7 @@ description: Find where an AI pipeline fails by evaluating each stage and each t
 
 # Evaluate every component
 
-Principles: `${CLAUDE_PLUGIN_ROOT}/PRINCIPLES.md` section 2 ("Evaluate every component, not only
-the end").
+Principles: `${CLAUDE_PLUGIN_ROOT}/PRINCIPLES.md` sections 4 and 5.
 
 1. **Map the pipeline from the code.** List each stage in order with its input and output (types
    and an example, made up if the real one is sensitive), and every tool an agent can call (MCP

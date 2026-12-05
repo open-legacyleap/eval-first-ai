@@ -8,22 +8,27 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
-- Principles 12 and 13: choosing metrics that move with the outcome (metric chain, proxies,
-  guardrails, starting points by kind of system) and evaluating every component (stage and tool
-  evaluations, tracing, blaming the first wrong stage).
-- Skills: `choose-metrics`, `component-evals`.
-- Principle 15, datasets and human feedback: ground truth and separate training, evaluation, locked
+- Choosing metrics that move with the outcome (section 2): metric chain, failures first, proxies,
+  guardrails, starting points by kind of system.
+- Evaluating every component (section 4): stage and tool evaluations, including MCP tools,
+  tracing, blaming the first wrong stage.
+- Observability (section 5): cost and duration beside every metric, one trace per request,
+  per-stage breakdowns, budgets as targets, production dashboards and drift alerts.
+- Datasets and human feedback (section 6): ground truth and separate training, evaluation, locked
   test and golden sets; capturing every human review; reviewed production outcomes as golden data;
-  reviewer agreement; review flags that say where and why review is needed. A datasets table in
-  the approach template.
-- Principle 14, observability: cost and duration beside every metric, one trace per request,
-  per-stage breakdowns, budgets as targets, production dashboards and drift alerts. Templates,
-  the eval runner and the reporting skill record and report cost and duration.
-- Section 6: use traditional ML for decisions on extracted fields, and detect anomalies in extracted
-  fields; matching rows in the metrics table.
+  reviewer agreement.
+- Trust models only where checked (section 10): traditional ML for decisions on extracted fields,
+  anomaly detection on extracted fields, review flags that say where and why review is needed.
+- Skills: `choose-metrics`, `component-evals`. Templates, the eval runner and the reporting skill
+  record and report cost and duration; the approach template has a datasets table.
 - Two ideas in the Ideas inbox: evaluate the evaluator, version everything together.
 - Issue templates for principles and plugin changes, a pull request template, and a fuller
   contributing guide.
+
+### Changed
+
+- `PRINCIPLES.md` reorganised: the summary has one line per section, in the same order, and the
+  sections above are sections of their own. Skills point to the new section numbers.
 
 ## [0.1.0] - 2026-12-05
 

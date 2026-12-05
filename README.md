@@ -47,28 +47,22 @@ It ships as:
 
 ## The principles
 
-1. **Measure first, then build.** Write down the business outcome, define the metrics, measure,
-   then improve them.
-2. **Beat the alternatives, not just yourself.** Same tasks, model and setup; only your system
-   changes.
-3. **Report only what the data supports.** Every number with its rule, caveats and what wasn't
-   tested.
-4. **Ask before spending or publishing.** Pilot, estimate, then ask.
-5. **Decide in writing; keep undecided things undecided.**
-6. **Thin, not fake.** End to end early, in passes; cut depth, never invariants.
-7. **Deterministic first; models where needed, and checked.** Language models extract; rules or
-   traditional ML decide; anomaly detection flags fields that look wrong.
-8. **Sensitive data stays out of shared places,** enforced by tools.
-9. **Done means seen working on real input,** with a readiness check.
-10. **AI does the work; people decide.**
-11. **Start from the decision, and choose which error matters.**
-12. **Choose metrics that move with the outcome,** each paired with a guardrail.
-13. **Evaluate every component, not only the end,** so a failure points to the stage or tool that
-    caused it.
-14. **Observe everything:** cost and duration beside every metric, in evaluation and production.
-15. **Human review builds the datasets; keep them apart.** Ground truth, training, evaluation,
-    test and golden sets, fed by reviewed production outcomes, with review flags that show where to
-    look.
+1. **Start from the decision and the measurement.** Business outcome, metrics, measure, improve.
+2. **Choose metrics that move with the outcome,** each paired with a guardrail.
+3. **Evaluate honestly.** Like for like against baselines, with the rule and caveats.
+4. **Evaluate every component, not only the end,** including every tool an agent calls.
+5. **Observe everything.** Cost and duration beside every metric, in evaluation and production.
+6. **Human review builds the datasets; keep them apart.**
+7. **Spend deliberately.** Pilot, estimate, then ask.
+8. **Decide in writing; keep undecided things undecided.**
+9. **Thin, not fake.** End to end early, in passes.
+10. **Trust models only where checked.** Language models extract; rules or traditional ML decide;
+    anomaly detection flags what looks wrong; review is flagged where it is needed.
+11. **Protect data,** with guard rails enforced by tools.
+12. **Done means seen working on real input.**
+13. **AI agents as a team; people decide.**
+14. **Architecture habits.**
+15. **Working with AI agents.**
 
 Read the full text, with the reasons behind each, in **[PRINCIPLES.md](PRINCIPLES.md)**.
 

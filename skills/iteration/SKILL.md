@@ -7,7 +7,7 @@ description: Run one eval-driven iteration - read where we are, write target met
 
 Sources of truth: `evals/targets.yaml` (the `success` targets, the `current:` iteration and its
 targets), `NEXT_STEPS.md`, `docs/approach.md`. Principles: `${CLAUDE_PLUGIN_ROOT}/PRINCIPLES.md`
-sections 1, 2, 5 and 8.
+sections 1, 3, 9 and 12.
 
 1. **Read where we are.** The current iteration and its targets; the last measured value of each
    metric, with its date and source. A metric never measured counts as failing. If a score is

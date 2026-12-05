@@ -5,7 +5,7 @@ description: Run an evaluation that compares approaches (baseline, existing tool
 
 # Run an evaluation
 
-Principles: `${CLAUDE_PLUGIN_ROOT}/PRINCIPLES.md` sections 2 and 3. The project's own commands are
+Principles: `${CLAUDE_PLUGIN_ROOT}/PRINCIPLES.md` sections 3, 5 and 7. The project's own commands are
 in its `CLAUDE.md` or `docs/approach.md`.
 
 ## 1. Before spending anything

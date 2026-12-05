@@ -9,46 +9,52 @@ section once they have proved themselves.
 
 ## The principles in short
 
-1. **Measure first, then build.** Write down the business outcome, define the metrics that show
-   it, measure, then improve them: eval-driven development. Questions, answers and target numbers
-   come before the code and before any run. A feature that doesn't show up in a measurement is a
-   hypothesis.
-2. **Beat the alternatives, not just yourself.** Compare against doing nothing special and against
-   the best existing tools, on the same tasks, model and setup. Only the thing you built changes.
-3. **Report only what the data supports.** Every number comes with its rule, its caveats and what
-   was not tested. Say what is built and what is only planned.
-4. **Ask before spending or publishing.** Pilot, measure the unit cost, extrapolate, then ask.
-5. **Decide in writing; keep undecided things undecided.** Every decision gets a short record. An
-   open question stays visible and configurable, never answered quietly in code.
-6. **Thin, not fake.** Get the whole flow working end to end early, in passes. Cut depth, never the
-   rules that make the system trustworthy.
-7. **Deterministic first; models where needed, and checked.** What a model produces is verified
-   before it is trusted. What can't be verified is withheld and logged, not hidden. Language
-   models turn documents into fields; rules or traditional ML make the decision on those fields,
-   and anomaly detection flags fields that look wrong.
-8. **Customer data stays out of shared places.** Made-up examples everywhere; guard rails enforced
-   by tools, not memory.
-9. **Done means seen working on real input,** and a readiness check says it is fit to use.
-10. **AI does the work; people decide.** Agents propose, build, measure and report. Requirements,
-    thresholds, spending and anything sent outside are human calls. An agent's report is a claim
-    until checked.
-11. **Start from the decision, and choose which error matters.** Define what the output must
-    contain to make the business decision, then work backwards through the pipeline. You cannot
-    optimize both kinds of error at once: write the business priority in plain words, then turn it
-    into the one metric everything is tuned and measured against.
-12. **Choose metrics that move with the outcome.** Link each metric to the business outcome in a
-    chain, check that the proxies really move it, and pair every target with a guardrail metric so
-    it can't be gamed.
-13. **Evaluate every component, not only the end.** Write an evaluation at the input and output of
-    each stage and each tool, so a failure points to the stage that caused it.
-14. **Observe everything: cost and duration beside every metric.** Trace each request through
-    every stage, tool and model call, and report cost and duration next to quality, in evaluation
-    and in production.
-15. **Human review builds the datasets; keep them apart.** Capture every review and its final,
-    corrected outcome, turn it into ground truth, and keep training, evaluation, test and golden
-    sets separate so the signals stay true. Show reviewers exactly where review is needed.
+Each line summarises the section of the same number below.
+
+1. **Start from the decision and the measurement.** Write down the business outcome and the
+   decision it supports, define the metrics, measure, then improve: eval-driven development.
+   Targets and evaluations come before the code, and you choose which error is the costly one.
+2. **Choose metrics that move with the outcome.** Read real failures first, link each metric to
+   the outcome in a chain, check that proxies really move it, and pair every target with a
+   guardrail so it can't be gamed.
+3. **Evaluate honestly.** Like for like against a plain baseline and the best existing
+   alternative; repeats and significance; measure at the level the customer judges. Every number
+   comes with its rule and caveats, and what is built is kept apart from what is planned.
+4. **Evaluate every component, not only the end.** An evaluation at the input and output of each
+   stage and for each tool, including MCP tools, so a failure points to the first stage that went
+   wrong.
+5. **Observe everything.** One trace per request through every stage, tool and model call, with
+   cost and duration beside every metric, in evaluation and in production. Budgets are targets.
+6. **Human review builds the datasets; keep them apart.** Capture every review and its corrected
+   outcome as ground truth. Training, evaluation, locked test and golden sets never overlap, so
+   the signals stay true.
+7. **Spend deliberately.** Smoke, pilot, estimate, ask, then run. Cost is a first-class measure;
+   the cheapest option that works comes first, and training comes last.
+8. **Decide in writing; keep undecided things undecided.** Every decision gets a short record and
+   requirements carry their "why". An open question stays visible and configurable, never answered
+   quietly in code.
+9. **Thin, not fake.** Get the whole flow working end to end early, in passes. Cut depth, never
+   the rules that make the system trustworthy.
+10. **Trust models only where checked.** Deterministic first. Language models turn documents into
+    fields; rules or traditional ML decide; anomaly detection flags fields that look wrong. What a
+    model produces is verified, and every output shows where review is needed and why.
+11. **Protect data.** Customer data stays out of shared places; made-up examples everywhere;
+    guard rails enforced by tools, not memory.
+12. **Done means seen working on real input,** and readiness gates say it is fit to use. Never
+    claim done while a target fails.
+13. **AI agents as a team; people decide.** One concern per agent, skills as checklists, hooks for
+    the non-negotiables. Requirements, thresholds, spending and publishing are human calls, and an
+    agent's report is a claim until checked.
+14. **Architecture habits.** Components behind published contracts, interfaces over storage, API
+    first, and a clear boundary between what is fixed and what varies.
+15. **Working with AI agents.** One decision per turn, one change per review, questions in one
+    numbered round, and plain language.
+
+Sections 16 to 18 hold the lessons behind these habits, how to start a new project, and how to
+rescue a struggling one.
 
 ## 1. Start from the decision and the measurement
+
 
 - **Business outcome, metrics, measure, improve.** Write down the business outcome in plain words.
   Define the metrics that show it. Measure where you are today. Then improve the system against
@@ -77,7 +83,8 @@ section once they have proved themselves.
   evidence, where it comes from), then work out what each stage of the pipeline must get right.
   Until the output is defined, no stage can be tuned.
 
-### Choosing the metrics
+## 2. Choose metrics that move with the outcome
+
 
 - **Build the metric chain.** Start from the business metric (for example time to first response),
   then the system metric that drives it (for example recall on urgent tickets), then the component
@@ -105,7 +112,8 @@ section once they have proved themselves.
   | Agents and tool use | Task success; right tool chosen; valid arguments; steps and cost per task; recovery after a tool error |
   | Any system | Cost per correct result; latency at the 50th and 95th percentile; agreement across repeats |
 
-## 2. Evaluate honestly
+## 3. Evaluate honestly
+
 
 - **Like for like.** Same tasks, harness, model, settings and prompts for every approach compared.
   Pin and record model and harness versions per run; changing any of them is a new configuration.
@@ -144,7 +152,50 @@ section once they have proved themselves.
 - **Always include a plain baseline.** Keep models swappable in the evaluation harness, and always
   compare against a strong general model given only the domain guidelines.
 
-### Datasets and human feedback
+## 4. Evaluate every component, not only the end
+
+
+- **End to end says that it failed; component evaluations say where.** Write an evaluation at each
+  stage boundary: for this input, what must this stage output? A pipeline with only an end-to-end
+  score can't tell a retrieval miss from a reasoning error.
+- **Trace every stage.** Log each stage's input and output, and each tool call's arguments and
+  result, with a run id, so any failure can be replayed and inspected.
+- **Blame the first wrong stage.** For each end-to-end failure, find the earliest stage whose output
+  was wrong and count failures per stage. Fix upstream first; later stages can't recover what an
+  earlier one lost. The counts decide where the next pass goes.
+- **Evaluate each tool on its own.** Every tool an agent can call (an MCP tool, a function, an API):
+  correct results for known inputs, clear errors for bad ones, output size and latency. Then from
+  the agent's side: does it pick the right tool, and pass valid arguments? A tool's description is
+  a prompt; evaluate changes to it like any prompt change.
+- **Component evaluations are cheap; run them on every change.** Keep them deterministic where you
+  can and run them in CI. Run the end-to-end suite less often, on the locked set.
+- **Components passing alone is not enough.** Stages that pass one by one can still fail together,
+  and the customer judges the end result. Keep the end-to-end score as the one that decides.
+
+## 5. Observability: cost and duration beside every metric
+
+
+- **Every score travels with its cost and duration.** For each run, task, stage and tool call,
+  record tokens (input, cached, output), money, wall-clock time, retries and errors. A quality gain
+  that doubles cost or latency is a trade-off for someone to decide, not a win.
+- **One trace per request.** Carry one run id through every stage, tool call and model call, with
+  the model and prompt versions. Use the same trace shape in evaluation and production, so an
+  evaluation failure and a production incident read the same way.
+- **Break cost and duration down by stage.** The total says how much; the breakdown says where to
+  cut. Report the 50th and 95th percentiles, not the mean: retries and timeouts hide in the tail.
+- **Budgets are targets.** Put cost and latency budgets in the targets next to the quality
+  targets, per request and per stage. A run over budget fails like a run below accuracy.
+- **Watch production, not only the test set.** Show the core metric, cost per correct result,
+  95th-percentile latency, error and retry rates and the share sent to review on one dashboard.
+  Score samples of live traffic with the same component evaluations, and alert when the input mix
+  or a metric drifts.
+- **Use standard tooling.** Emit standard traces (for example OpenTelemetry) and plug into the
+  tracing and cost tools the organisation already runs before building a dashboard of your own.
+- **Traces hold data too.** Traces of customer requests follow the same rules as the data: kept
+  where it is allowed to live, sensitive fields masked, with a retention period.
+
+## 6. Datasets and human feedback
+
 
 - **Ground truth first, then separate sets, each with one job.**
 
@@ -176,47 +227,8 @@ section once they have proved themselves.
   finding problems; they become labels only after a review.
 - **Version the datasets** with the results, and watch the key metric in production every day.
 
-### Evaluate every component, not only the end
+## 7. Spend deliberately
 
-- **End to end says that it failed; component evaluations say where.** Write an evaluation at each
-  stage boundary: for this input, what must this stage output? A pipeline with only an end-to-end
-  score can't tell a retrieval miss from a reasoning error.
-- **Trace every stage.** Log each stage's input and output, and each tool call's arguments and
-  result, with a run id, so any failure can be replayed and inspected.
-- **Blame the first wrong stage.** For each end-to-end failure, find the earliest stage whose output
-  was wrong and count failures per stage. Fix upstream first; later stages can't recover what an
-  earlier one lost. The counts decide where the next pass goes.
-- **Evaluate each tool on its own.** Every tool an agent can call (an MCP tool, a function, an API):
-  correct results for known inputs, clear errors for bad ones, output size and latency. Then from
-  the agent's side: does it pick the right tool, and pass valid arguments? A tool's description is
-  a prompt; evaluate changes to it like any prompt change.
-- **Component evaluations are cheap; run them on every change.** Keep them deterministic where you
-  can and run them in CI. Run the end-to-end suite less often, on the locked set.
-- **Components passing alone is not enough.** Stages that pass one by one can still fail together,
-  and the customer judges the end result. Keep the end-to-end score as the one that decides.
-
-### Observability: cost and duration beside every metric
-
-- **Every score travels with its cost and duration.** For each run, task, stage and tool call,
-  record tokens (input, cached, output), money, wall-clock time, retries and errors. A quality gain
-  that doubles cost or latency is a trade-off for someone to decide, not a win.
-- **One trace per request.** Carry one run id through every stage, tool call and model call, with
-  the model and prompt versions. Use the same trace shape in evaluation and production, so an
-  evaluation failure and a production incident read the same way.
-- **Break cost and duration down by stage.** The total says how much; the breakdown says where to
-  cut. Report the 50th and 95th percentiles, not the mean: retries and timeouts hide in the tail.
-- **Budgets are targets.** Put cost and latency budgets in the targets next to the quality
-  targets, per request and per stage. A run over budget fails like a run below accuracy.
-- **Watch production, not only the test set.** Show the core metric, cost per correct result,
-  95th-percentile latency, error and retry rates and the share sent to review on one dashboard.
-  Score samples of live traffic with the same component evaluations, and alert when the input mix
-  or a metric drifts.
-- **Use standard tooling.** Emit standard traces (for example OpenTelemetry) and plug into the
-  tracing and cost tools the organisation already runs before building a dashboard of your own.
-- **Traces hold data too.** Traces of customer requests follow the same rules as the data: kept
-  where it is allowed to live, sensitive fields masked, with a retention period.
-
-## 3. Spend deliberately
 
 - **Smoke, pilot, estimate, ask, full run.** One item, then five to ten; cost per item from the
   records; extrapolate; ask before anything beyond a small trial.
@@ -233,7 +245,8 @@ section once they have proved themselves.
   tuning on human corrections, then reinforcement learning with rewards that can be checked
   automatically, asymmetric penalties, and a reward for saying "not sure".
 
-## 4. Decide in writing
+## 8. Decide in writing
+
 
 - **Every decision gets a decision record (ADR)** in a fixed shape: status, date, who decides,
   related requirements; then context with evidence, options, the decision (numbered and specific),
@@ -254,7 +267,8 @@ section once they have proved themselves.
 - **Platform over product.** Publish contracts others can build against, and keep storage and
   models behind interfaces so they can be swapped.
 
-## 5. Build in thin, real passes
+## 9. Build in thin, real passes
+
 
 - **Passes, not stages.** Pass 1 is a walking skeleton: every part thin but working, end to end, on
   one real case. Later passes deepen whatever the evaluations show is weakest. Design flaws show up
@@ -266,7 +280,8 @@ section once they have proved themselves.
 - **One case end to end, then generalise.** Fully working on one pattern beats slightly better on
   all of them.
 
-## 6. Trust models only where checked
+## 10. Trust models only where checked
+
 
 - **Deterministic first.** Use rules, parsers and plain code wherever they can do the job; they are
   complete, repeatable and free.
@@ -305,7 +320,8 @@ section once they have proved themselves.
   write down, such as line items that don't add up to the total), and check structural invariants
   such as full coverage of the input and no overlaps.
 
-## 7. Protect data
+## 11. Protect data
+
 
 - **Customer data never enters shared repositories.** Customer inputs, run records and built
   artefacts live in ignored, local folders. Docs, tests and commit messages use made-up examples.
@@ -317,7 +333,8 @@ section once they have proved themselves.
 - **Never overwrite a version** of a sensitive document; add a new one.
 - **Enforce with tools, not reminders:** hooks, ignore files, a scan before moving material.
 
-## 8. What done means
+## 12. What done means
+
 
 - **Done includes seeing it work** on real input, on a screen, report or command, with a note of
   what works and what is still to come.
@@ -329,7 +346,8 @@ section once they have proved themselves.
 - **The tested path must be the deployed path** before making claims about deployment.
 - **Judge by the quality of the final output** when comparing an old system with a new one.
 
-## 9. AI agents as a team
+## 13. AI agents as a team
+
 
 - **Put the method in the repository, not in people's heads.** A short rules file for the agent
   (`CLAUDE.md`), an approach document with the method and its reasons, and agent definitions,
@@ -347,7 +365,8 @@ section once they have proved themselves.
 - **Verify before reporting.** An agent's report is a claim. Check the diff, the numbers or the file.
 - **Review gates before commit:** the checks pass and the guardian has reviewed changes to core code.
 
-## 10. Architecture habits
+## 14. Architecture habits
+
 
 - **External components behind a published contract.** Specialist pieces live in their own
   repositories and conform to a contract you publish, so improvements land once and partners can
@@ -365,7 +384,8 @@ section once they have proved themselves.
 - **Use the source's own structure.** Split and link inputs along their real structure, and treat
   embeddings as one retrieval signal among several (keywords, structure, known anchors).
 
-## 11. Working with AI agents
+## 15. Working with AI agents
+
 
 - **One decision per turn.** An agent ends each step with one clear decision and a recommended
   default, so a short reply moves the work on.
@@ -381,7 +401,8 @@ section once they have proved themselves.
   harness is this?"), never from memory.
 - **Plain language:** short sentences, what and why, made-up examples.
 
-## 12. Lessons that became habits
+## 16. Lessons that became habits
+
 
 | What happened | Habit it produced |
 |---|---|
@@ -394,7 +415,8 @@ section once they have proved themselves.
 | An agent had its tools connected and never used them | Report tool use beside every score |
 | A small trial ran far too long because of thousands of failed calls | Look at what is slow before scaling it |
 
-## 13. Starting a new project
+## 17. Starting a new project
+
 
 1. A short rules file for AI agents (`CLAUDE.md`), pointing to the approach document.
 2. An approach document: the bet, the rules you don't bend, how you build, how you measure, the
@@ -410,7 +432,8 @@ section once they have proved themselves.
 
 The `/eval-first-ai:start-project` skill in this repository does these steps for you.
 
-## 14. Rescuing an AI project that is struggling
+## 18. Rescuing an AI project that is struggling
+
 
 - **As-is deep dive before opinions.** Reproduce the pipeline end to end, map the real flow from the
   code, and list the gaps with evidence.
