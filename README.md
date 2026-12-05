@@ -8,7 +8,7 @@ Eval-driven principles for building AI solutions, packaged as a Claude Code plug
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-0.1.0-informational.svg)](CHANGELOG.md)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-D97757.svg)](https://docs.claude.com/en/docs/claude-code/plugins)
-[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB.svg?logo=python&logoColor=white)](hooks/guard.py)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](hooks/guard.py)
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen.svg)](hooks/guard.py)
 [![CI](https://github.com/open-legacyleap/eval-first-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/open-legacyleap/eval-first-ai/actions/workflows/ci.yml)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -66,7 +66,7 @@ Read the full text, with the reasons behind each, in **[PRINCIPLES.md](PRINCIPLE
 
 ## Quick start
 
-**Requirements:** [Claude Code](https://docs.claude.com/en/docs/claude-code) and Python 3.9+ (for
+**Requirements:** [Claude Code](https://docs.claude.com/en/docs/claude-code) and Python 3.10+ (for
 the guard hook; standard library only).
 
 ### 1. Install the plugin
