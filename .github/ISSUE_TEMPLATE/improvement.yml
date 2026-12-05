@@ -1,0 +1,28 @@
+name: Skill, agent, hook or template issue
+description: Report a problem or suggest an improvement to the plugin
+labels: ["plugin"]
+body:
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part
+      options: [Skill, Agent, Guard hook, Template, Docs, Other]
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      placeholder: "start-project"
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, or what you'd like
+      description: For a problem, include the steps and what you expected. Use made-up data only.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Plugin and Claude Code versions
+      placeholder: "eval-first-ai 0.1.0, Claude Code 2.x"

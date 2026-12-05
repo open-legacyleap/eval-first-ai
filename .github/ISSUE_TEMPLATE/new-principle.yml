@@ -1,0 +1,54 @@
+name: Propose a principle
+description: Suggest a new principle, or a change to one, for building AI solutions
+title: "principle: "
+labels: ["principle"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing what you've learned. Keep it about building AI solutions, and use
+        made-up examples only: no customer material, names or credentials.
+  - type: input
+    id: claim
+    attributes:
+      label: The principle in one line
+      placeholder: "Evaluate the evaluator before trusting it"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What to do
+      description: One or two sentences someone could act on tomorrow.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: What went wrong without it, or what it measurably improved. A made-up example is fine.
+    validations:
+      required: true
+  - type: dropdown
+    id: section
+    attributes:
+      label: Where it fits
+      options:
+        - "1. Start from the decision and the measurement"
+        - "2. Evaluate honestly"
+        - "3. Spend deliberately"
+        - "4. Decide in writing"
+        - "5. Build in thin, real passes"
+        - "6. Trust models only where checked"
+        - "7. Protect data"
+        - "8. What done means"
+        - "9. AI agents as a team"
+        - "10. Architecture habits"
+        - "11. Working with AI agents"
+        - "Not sure / Ideas inbox"
+  - type: checkboxes
+    id: tooling
+    attributes:
+      label: Tooling
+      options:
+        - label: It could also become a skill, agent rule, template change or hook check
