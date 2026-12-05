@@ -55,7 +55,6 @@ rescue a struggling one.
 
 ## 1. Start from the decision and the measurement
 
-
 - **Business outcome, metrics, measure, improve.** Write down the business outcome in plain words.
   Define the metrics that show it. Measure where you are today. Then improve the system against
   those metrics and measure again. This is eval-driven development: the system evolves in measured
@@ -85,7 +84,6 @@ rescue a struggling one.
 
 ## 2. Choose metrics that move with the outcome
 
-
 - **Build the metric chain.** Start from the business metric (for example time to first response),
   then the system metric that drives it (for example recall on urgent tickets), then the component
   metrics that drive that. Write down how each link moves the one above. A number you can't link to
@@ -106,14 +104,13 @@ rescue a struggling one.
   |---|---|
   | Classification and routing | Precision and recall per class, above all on the costly class; confusion between classes that matter |
   | Extraction | Exact match per field; coverage (no field silently missing); values that contradict each other; share of anomalies that were extraction errors |
-| Decisions on extracted fields | Precision and recall of the decision on the costly side; calibration of the scores; agreement with past human decisions |
+  | Decisions on extracted fields | Precision and recall of the decision on the costly side; calibration of the scores; agreement with past human decisions |
   | Retrieval | Recall at k of the evidence needed; rank of the first relevant item; share of answers that cite retrieved evidence |
   | Question answering and generation | Task success at the level the user judges; precision of claims; validity of citations; refusal when the answer isn't there |
   | Agents and tool use | Task success; right tool chosen; valid arguments; steps and cost per task; recovery after a tool error |
   | Any system | Cost per correct result; latency at the 50th and 95th percentile; agreement across repeats |
 
 ## 3. Evaluate honestly
-
 
 - **Like for like.** Same tasks, harness, model, settings and prompts for every approach compared.
   Pin and record model and harness versions per run; changing any of them is a new configuration.
@@ -154,7 +151,6 @@ rescue a struggling one.
 
 ## 4. Evaluate every component, not only the end
 
-
 - **End to end says that it failed; component evaluations say where.** Write an evaluation at each
   stage boundary: for this input, what must this stage output? A pipeline with only an end-to-end
   score can't tell a retrieval miss from a reasoning error.
@@ -173,7 +169,6 @@ rescue a struggling one.
   and the customer judges the end result. Keep the end-to-end score as the one that decides.
 
 ## 5. Observability: cost and duration beside every metric
-
 
 - **Every score travels with its cost and duration.** For each run, task, stage and tool call,
   record tokens (input, cached, output), money, wall-clock time, retries and errors. A quality gain
@@ -195,7 +190,6 @@ rescue a struggling one.
   where it is allowed to live, sensitive fields masked, with a retention period.
 
 ## 6. Datasets and human feedback
-
 
 - **Ground truth first, then separate sets, each with one job.**
 
@@ -229,7 +223,6 @@ rescue a struggling one.
 
 ## 7. Spend deliberately
 
-
 - **Smoke, pilot, estimate, ask, full run.** One item, then five to ten; cost per item from the
   records; extrapolate; ask before anything beyond a small trial.
 - **Cost is a first-class measure.** Count input, cached and output tokens; report judges,
@@ -246,7 +239,6 @@ rescue a struggling one.
   automatically, asymmetric penalties, and a reward for saying "not sure".
 
 ## 8. Decide in writing
-
 
 - **Every decision gets a decision record (ADR)** in a fixed shape: status, date, who decides,
   related requirements; then context with evidence, options, the decision (numbered and specific),
@@ -269,7 +261,6 @@ rescue a struggling one.
 
 ## 9. Build in thin, real passes
 
-
 - **Passes, not stages.** Pass 1 is a walking skeleton: every part thin but working, end to end, on
   one real case. Later passes deepen whatever the evaluations show is weakest. Design flaws show up
   early.
@@ -281,7 +272,6 @@ rescue a struggling one.
   all of them.
 
 ## 10. Trust models only where checked
-
 
 - **Deterministic first.** Use rules, parsers and plain code wherever they can do the job; they are
   complete, repeatable and free.
@@ -322,7 +312,6 @@ rescue a struggling one.
 
 ## 11. Protect data
 
-
 - **Customer data never enters shared repositories.** Customer inputs, run records and built
   artefacts live in ignored, local folders. Docs, tests and commit messages use made-up examples.
 - **Never reproduce credentials** found in customer material.
@@ -335,7 +324,6 @@ rescue a struggling one.
 
 ## 12. What done means
 
-
 - **Done includes seeing it work** on real input, on a screen, report or command, with a note of
   what works and what is still to come.
 - **Readiness gates.** A built system is ready only when named gates pass. A gate with nothing to
@@ -347,7 +335,6 @@ rescue a struggling one.
 - **Judge by the quality of the final output** when comparing an old system with a new one.
 
 ## 13. AI agents as a team
-
 
 - **Put the method in the repository, not in people's heads.** A short rules file for the agent
   (`CLAUDE.md`), an approach document with the method and its reasons, and agent definitions,
@@ -367,7 +354,6 @@ rescue a struggling one.
 
 ## 14. Architecture habits
 
-
 - **External components behind a published contract.** Specialist pieces live in their own
   repositories and conform to a contract you publish, so improvements land once and partners can
   contribute.
@@ -386,7 +372,6 @@ rescue a struggling one.
 
 ## 15. Working with AI agents
 
-
 - **One decision per turn.** An agent ends each step with one clear decision and a recommended
   default, so a short reply moves the work on.
 - **Review one change at a time.** Don't batch ten changes into one review.
@@ -403,7 +388,6 @@ rescue a struggling one.
 
 ## 16. Lessons that became habits
 
-
 | What happened | Habit it produced |
 |---|---|
 | A tool missing from the agent's allowlist was refused silently | A test keeps the allowlist equal to the tools the server offers |
@@ -416,7 +400,6 @@ rescue a struggling one.
 | A small trial ran far too long because of thousands of failed calls | Look at what is slow before scaling it |
 
 ## 17. Starting a new project
-
 
 1. A short rules file for AI agents (`CLAUDE.md`), pointing to the approach document.
 2. An approach document: the bet, the rules you don't bend, how you build, how you measure, the
@@ -433,7 +416,6 @@ rescue a struggling one.
 The `/eval-first-ai:start-project` skill in this repository does these steps for you.
 
 ## 18. Rescuing an AI project that is struggling
-
 
 - **As-is deep dive before opinions.** Reproduce the pipeline end to end, map the real flow from the
   code, and list the gaps with evidence.
