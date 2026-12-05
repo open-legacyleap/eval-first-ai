@@ -56,7 +56,8 @@ It ships as:
 4. **Ask before spending or publishing.** Pilot, estimate, then ask.
 5. **Decide in writing; keep undecided things undecided.**
 6. **Thin, not fake.** End to end early, in passes; cut depth, never invariants.
-7. **Deterministic first; models where needed, and checked.**
+7. **Deterministic first; models where needed, and checked.** Language models extract; rules or
+   traditional ML decide; anomaly detection flags fields that look wrong.
 8. **Sensitive data stays out of shared places,** enforced by tools.
 9. **Done means seen working on real input,** with a readiness check.
 10. **AI does the work; people decide.**

@@ -23,7 +23,9 @@ section once they have proved themselves.
 6. **Thin, not fake.** Get the whole flow working end to end early, in passes. Cut depth, never the
    rules that make the system trustworthy.
 7. **Deterministic first; models where needed, and checked.** What a model produces is verified
-   before it is trusted. What can't be verified is withheld and logged, not hidden.
+   before it is trusted. What can't be verified is withheld and logged, not hidden. Language
+   models turn documents into fields; rules or traditional ML make the decision on those fields,
+   and anomaly detection flags fields that look wrong.
 8. **Customer data stays out of shared places.** Made-up examples everywhere; guard rails enforced
    by tools, not memory.
 9. **Done means seen working on real input,** and a readiness check says it is fit to use.
@@ -90,7 +92,8 @@ section once they have proved themselves.
   | System | Typical metrics |
   |---|---|
   | Classification and routing | Precision and recall per class, above all on the costly class; confusion between classes that matter |
-  | Extraction | Exact match per field; coverage (no field silently missing); values that contradict each other |
+  | Extraction | Exact match per field; coverage (no field silently missing); values that contradict each other; share of anomalies that were extraction errors |
+| Decisions on extracted fields | Precision and recall of the decision on the costly side; calibration of the scores; agreement with past human decisions |
   | Retrieval | Recall at k of the evidence needed; rank of the first relevant item; share of answers that cite retrieved evidence |
   | Question answering and generation | Task success at the level the user judges; precision of claims; validity of citations; refusal when the answer isn't there |
   | Agents and tool use | Task success; right tool chosen; valid arguments; steps and cost per task; recovery after a tool error |
@@ -221,12 +224,26 @@ section once they have proved themselves.
   the risk is, and sample the rest.
 - **Models structure, rules decide.** Use models mainly to turn unstructured input into structured
   data; make the decision with rules or classic ML, and use models again as reviewers.
+- **Use traditional ML for decisions on structured data.** Once the fields are extracted, a
+  decision such as approve or reject, a risk score or a routing choice is usually better made by a
+  traditional model (logistic regression, gradient-boosted trees) trained on past decisions. It is
+  cheaper, faster and repeatable, gives calibrated probabilities you can set thresholds on, and its
+  reasons can be inspected. Compare it with rules and with a language model deciding directly, on
+  the same cases; keep the language model where the decision really needs reading the text.
+- **Detect anomalies in extracted fields.** Learn what normal looks like from past data, per field
+  and across fields: values out of their usual range, rare categories, unusual combinations (an
+  amount far above what this supplier usually bills), and shifts in the mix over time. Start with
+  simple statistical bounds; use a learned detector (for example an isolation forest) when the
+  combinations matter. Route anomalies to review rather than dropping them, and record whether each
+  was an extraction error or a real outlier: the first improves the extractor, the second may be
+  exactly what the business needs to see.
 - **Keep the model's uncertainty.** Don't force yes or no: add a "needs review" state and route low
   confidence or high risk to people.
 - **A refuter, not a judge.** A model asked to judge tends to agree. One asked to prove an answer
   wrong raises precision, and when it errs it only sends more cases to review.
-- **Sanity-check the data itself.** Flag extracted values that don't fit together, and check
-  structural invariants such as full coverage of the input and no overlaps.
+- **Sanity-check the data itself.** Flag extracted values that don't fit together (rules you can
+  write down, such as line items that don't add up to the total), and check structural invariants
+  such as full coverage of the input and no overlaps.
 
 ## 7. Protect data
 
