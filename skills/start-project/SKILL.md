@@ -16,7 +16,8 @@ Before writing any file, ask the person these, numbered, so they can answer in o
 3. Which decision does its output support, who makes it, and what are the possible outputs (for
    example the labels, or the kind of answer)?
 4. Which mistake is costly (for example a wrong "pass") and which trade-off is acceptable?
-5. Which metrics show the outcome, and what targets would count as success?
+5. Which metrics show the outcome, and what targets would count as success? (If unsure, say so:
+   `/eval-first-ai:choose-metrics` can propose them after setup.)
 6. What is the plain baseline, and the best existing alternative, to compare against? Why should
    your approach beat them (the bet)?
 7. How much may one evaluation run spend before an agent must ask?

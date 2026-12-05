@@ -34,6 +34,11 @@ section once they have proved themselves.
     contain to make the business decision, then work backwards through the pipeline. You cannot
     optimize both kinds of error at once: write the business priority in plain words, then turn it
     into the one metric everything is tuned and measured against.
+12. **Choose metrics that move with the outcome.** Link each metric to the business outcome in a
+    chain, check that the proxies really move it, and pair every target with a guardrail metric so
+    it can't be gamed.
+13. **Evaluate every component, not only the end.** Write an evaluation at the input and output of
+    each stage and each tool, so a failure points to the stage that caused it.
 
 ## 1. Start from the decision and the measurement
 
@@ -63,6 +68,33 @@ section once they have proved themselves.
 - **Define the output before optimizing any stage.** List what each decision needs (fields,
   evidence, where it comes from), then work out what each stage of the pipeline must get right.
   Until the output is defined, no stage can be tuned.
+
+### Choosing the metrics
+
+- **Build the metric chain.** Start from the business metric (for example time to first response),
+  then the system metric that drives it (for example recall on urgent tickets), then the component
+  metrics that drive that. Write down how each link moves the one above. A number you can't link to
+  the outcome is a diagnostic, not a target.
+- **Read failures before choosing metrics.** Look at 50 to 100 real outputs, label what went wrong,
+  and group the failures. Choose metrics that count the failure types that matter. Generic scores
+  (similarity to a reference, "helpfulness") rarely measure the costly error.
+- **Check that the proxy moves the outcome.** Before optimising an offline metric hard, show on
+  past data, in a shadow run or in a small trial that improving it improves the business metric.
+- **Pair every target with a guardrail.** Recall with precision, automation rate with error rate,
+  accuracy with cost and latency. A target alone gets gamed, by people or by an optimiser.
+- **Leading and lagging.** Business metrics move slowly. Track a leading system metric each
+  iteration and the lagging business metric on a schedule, and check that they still agree.
+- **Cost, latency and consistency are always on the list,** whatever the task.
+- **Starting points by kind of system** (adapt them; don't copy them blindly):
+
+  | System | Typical metrics |
+  |---|---|
+  | Classification and routing | Precision and recall per class, above all on the costly class; confusion between classes that matter |
+  | Extraction | Exact match per field; coverage (no field silently missing); values that contradict each other |
+  | Retrieval | Recall at k of the evidence needed; rank of the first relevant item; share of answers that cite retrieved evidence |
+  | Question answering and generation | Task success at the level the user judges; precision of claims; validity of citations; refusal when the answer isn't there |
+  | Agents and tool use | Task success; right tool chosen; valid arguments; steps and cost per task; recovery after a tool error |
+  | Any system | Cost per correct result; latency at the 50th and 95th percentile; agreement across repeats |
 
 ## 2. Evaluate honestly
 
@@ -107,6 +139,25 @@ section once they have proved themselves.
   between two people as the ceiling.
 - **Production corrections are the real ground truth.** Capture every human correction
   automatically, feed it into the golden set, and watch the key metric in production every day.
+
+### Evaluate every component, not only the end
+
+- **End to end says that it failed; component evaluations say where.** Write an evaluation at each
+  stage boundary: for this input, what must this stage output? A pipeline with only an end-to-end
+  score can't tell a retrieval miss from a reasoning error.
+- **Trace every stage.** Log each stage's input and output, and each tool call's arguments and
+  result, with a run id, so any failure can be replayed and inspected.
+- **Blame the first wrong stage.** For each end-to-end failure, find the earliest stage whose output
+  was wrong and count failures per stage. Fix upstream first; later stages can't recover what an
+  earlier one lost. The counts decide where the next pass goes.
+- **Evaluate each tool on its own.** Every tool an agent can call (an MCP tool, a function, an API):
+  correct results for known inputs, clear errors for bad ones, output size and latency. Then from
+  the agent's side: does it pick the right tool, and pass valid arguments? A tool's description is
+  a prompt; evaluate changes to it like any prompt change.
+- **Component evaluations are cheap; run them on every change.** Keep them deterministic where you
+  can and run them in CI. Run the end-to-end suite less often, on the locked set.
+- **Components passing alone is not enough.** Stages that pass one by one can still fail together,
+  and the customer judges the end result. Keep the end-to-end score as the one that decides.
 
 ## 3. Spend deliberately
 
@@ -302,4 +353,10 @@ The `/eval-first-ai:start-project` skill in this repository does these steps for
 New ideas land here first, one bullet each, with the date. Move them into a section once they have
 proved themselves.
 
-- *(empty)*
+- **Evaluate the evaluator.** Before trusting a model as a judge, measure its agreement with people
+  on a sample, and re-check it when the judge model changes. (2026-12-05)
+- **Version everything a result depends on together.** Prompts, models, tool descriptions,
+  datasets and code get one version id, stored with every result, so any number can be
+  reproduced. (2026-12-05)
+- **Watch production, not only the test set.** Sample live inputs and outputs, score them with the
+  same component evaluations, and alert when the input mix or a metric drifts. (2026-12-05)

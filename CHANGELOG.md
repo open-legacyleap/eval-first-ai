@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Principles 12 and 13: choosing metrics that move with the outcome (metric chain, proxies,
+  guardrails, starting points by kind of system) and evaluating every component (stage and tool
+  evaluations, tracing, blaming the first wrong stage).
+- Skills: `choose-metrics`, `component-evals`.
+- Three ideas in the Ideas inbox: evaluate the evaluator, version everything together, watch
+  production.
+- Issue templates for principles and plugin changes, a pull request template, and a fuller
+  contributing guide.
+
 ## [0.1.0] - 2026-12-05
 
 ### Added

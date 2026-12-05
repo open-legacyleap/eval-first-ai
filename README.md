@@ -40,7 +40,7 @@ It ships as:
 | | |
 |---|---|
 | 📘 **[PRINCIPLES.md](PRINCIPLES.md)** | The principles, each with what to do and why |
-| 🧩 **7 skills** | Repeatable workflows: set up a project, run an iteration, run an evaluation, report, decide, seal evidence, rescue a project |
+| 🧩 **9 skills** | Repeatable workflows: set up a project, choose metrics, evaluate each component, run an iteration, run an evaluation, report, decide, seal evidence, rescue a project |
 | 🤖 **4 agents** | Requirements guardian, evaluation designer, evaluation runner, results auditor |
 | 🛡️ **1 guard hook** | Blocks edits to sealed evidence and `git add` of sensitive data |
 | 📁 **Templates** | `CLAUDE.md`, an approach document, decision records, evaluation targets and tasks, a tracker |
@@ -61,6 +61,9 @@ It ships as:
 9. **Done means seen working on real input,** with a readiness check.
 10. **AI does the work; people decide.**
 11. **Start from the decision, and choose which error matters.**
+12. **Choose metrics that move with the outcome,** each paired with a guardrail.
+13. **Evaluate every component, not only the end,** so a failure points to the stage or tool that
+    caused it.
 
 Read the full text, with the reasons behind each, in **[PRINCIPLES.md](PRINCIPLES.md)**.
 
@@ -119,6 +122,8 @@ without overwriting existing files.
 | Skill | Use it to |
 |---|---|
 | `start-project` | Set up a repository eval-first: outcome and metrics first, then templates |
+| `choose-metrics` | Build the metric chain from business outcome to components, with guardrails |
+| `component-evals` | Trace each stage and tool (including MCP tools), evaluate each, find the first failing stage |
 | `iteration` | Run one iteration: targets, evaluation before code, build thin, re-measure, close |
 | `run-eval` | Compare approaches on the same tasks: keys, smoke, pilot, estimate, ask, full run |
 | `report-results` | Write results with the aggregation rule, significance and caveats |
@@ -194,9 +199,16 @@ claude plugin validate .                # plugin and marketplace manifests
 
 ## Contributing
 
-Contributions are welcome. New principles start in the **Ideas inbox** at the end of
-[PRINCIPLES.md](PRINCIPLES.md): one bullet, a bold claim and a sentence on what to do and why. See
-[CONTRIBUTING.md](CONTRIBUTING.md).
+eval-first-ai grows from what practitioners learn the hard way, and contributions are very welcome.
+
+- 💡 **Propose a principle:** [open a principle issue](https://github.com/open-legacyleap/eval-first-ai/issues/new?template=new-principle.yml)
+  or add it to the **Ideas inbox** at the end of [PRINCIPLES.md](PRINCIPLES.md) in a pull request.
+- 🧩 **Improve a skill, agent, template or the guard hook:**
+  [open an issue](https://github.com/open-legacyleap/eval-first-ai/issues/new?template=improvement.yml)
+  or a pull request.
+- 🗣️ **Tell us how you used it,** on what kind of system, and what didn't work.
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for the steps and checks.
 
 ## License
 

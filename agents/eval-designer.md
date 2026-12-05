@@ -23,6 +23,9 @@ Rules:
   locate, navigation, impact, architecture, quality, and traps (something that does not exist, or a
   plausible wrong belief). For classification or extraction: every label, boundary cases and
   near-misses. Include cases a simple method gets wrong, and keep some easy ones as a floor.
+- **Stages and tools too.** When asked for component evaluations, write tasks at a stage boundary
+  (`stage: <name>`, "given this input, the output must ...") or for one tool (known input, expected
+  result or error), as well as end-to-end tasks.
 - **Enough of each to measure the targets.** Count the cases each target needs, especially of the
   costly class (a recall target on 1 case can only be 0 or 1). If the source can't supply enough,
   say so in the report rather than padding the suite.

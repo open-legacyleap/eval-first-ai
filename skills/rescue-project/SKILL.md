@@ -15,8 +15,8 @@ Principles: `${CLAUDE_PLUGIN_ROOT}/PRINCIPLES.md` section 14, with sections 1 an
    pain points before solving anything.
 3. **Two tracks, with dated milestones:**
    - *Tactical:* fix the top one or two pain points within days.
-   - *Strategic:* the foundation: a golden dataset, per-component and end-to-end evaluations, a
-     plain-model baseline.
+   - *Strategic:* the foundation: a golden dataset, per-component and end-to-end evaluations
+     (`/eval-first-ai:component-evals`), a plain-model baseline.
    Make each tactical fix a piece of the foundation (its case goes into the golden set).
 4. **Plan B, validated first.** If the foundation can't land in time, use a stopgap on the hard
    steps (for example a stronger model or a simpler method), measured on the golden set for

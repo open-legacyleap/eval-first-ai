@@ -6,13 +6,16 @@ description: Run one eval-driven iteration - read where we are, write target met
 # One iteration
 
 Sources of truth: `evals/targets.yaml` (the `success` targets, the `current:` iteration and its
-targets), `NEXT_STEPS.md`, `docs/approach.md`. Principles: `${CLAUDE_PLUGIN_ROOT}/PRINCIPLES.md` sections 1, 5 and 8.
+targets), `NEXT_STEPS.md`, `docs/approach.md`. Principles: `${CLAUDE_PLUGIN_ROOT}/PRINCIPLES.md`
+sections 1, 2, 5 and 8.
 
 1. **Read where we are.** The current iteration and its targets; the last measured value of each
-   metric, with its date and source. A metric never measured counts as failing.
+   metric, with its date and source. A metric never measured counts as failing. If a score is
+   failing and nobody knows which stage causes it, run `/eval-first-ai:component-evals` first.
 2. **Outcome and targets before work.** If the work has no target tied to the business outcome,
    write one first: a metric, an operator, and a value or a threshold relative to a baseline.
-   Mark new thresholds `proposed: true`; a person confirms them.
+   Mark new thresholds `proposed: true`; a person confirms them. If the right metric is unclear,
+   use `/eval-first-ai:choose-metrics`.
 3. **Evaluation before code.** Write or extend the evaluation that will show the improvement and
    run it: see it fail, or record the baseline. Paid runs follow `/eval-first-ai:run-eval`.
 4. **Build the thinnest faithful version.** Thin, not fake: cut depth, never invariants. A

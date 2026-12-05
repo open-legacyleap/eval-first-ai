@@ -33,3 +33,13 @@ tasks:
       answer: {queue: bug, urgency: high}
     notes: "Made-up case; urgency high because all customers are affected (requirement R2)"
     confirmed: false
+
+  - id: S1
+    category: stage             # a component task: one stage's output for a given input
+    stage: retrieval
+    question: "Query: 'refund for a duplicate charge'. Which policy sections must be retrieved?"
+    key:
+      type: set
+      answer: ["refunds.duplicate-charges"]
+    notes: "Made-up case; policy/refunds.md:12"
+    confirmed: false
