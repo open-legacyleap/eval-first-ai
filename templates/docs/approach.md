@@ -57,6 +57,19 @@ A metric never measured counts as failing.
   family, what was built, significance and what was not evaluated.
 - **Cost:** smoke, pilot, estimate, ask, full run.
 
+### Datasets
+
+| Set | Where it lives | Size | Last refreshed |
+|---|---|---|---|
+| Ground truth | <path or store> | | |
+| Training and examples | | | |
+| Evaluation set | | | |
+| Locked test set | | | |
+| Golden regression set | | | |
+
+Sets never overlap; split by <entity>. Human reviews are captured in <where>, and reviewed
+production cases are added <how often>.
+
 ## 5. Evidence
 
 Results that leave the team are sealed in a dated bundle with a hash manifest and a trusted

@@ -66,6 +66,9 @@ It ships as:
 13. **Evaluate every component, not only the end,** so a failure points to the stage or tool that
     caused it.
 14. **Observe everything:** cost and duration beside every metric, in evaluation and production.
+15. **Human review builds the datasets; keep them apart.** Ground truth, training, evaluation,
+    test and golden sets, fed by reviewed production outcomes, with review flags that show where to
+    look.
 
 Read the full text, with the reasons behind each, in **[PRINCIPLES.md](PRINCIPLES.md)**.
 

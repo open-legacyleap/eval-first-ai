@@ -14,6 +14,9 @@ Rules:
   from the code of any approach being compared (its keywords or prompts); take them from the
   requirements or ask. Questions written after seeing
   which approach fails are the weakest evidence; you must not be able to do that.
+- **Know which set you are writing.** Evaluation, locked test or golden set (see
+  `docs/approach.md`). Never copy cases from the training examples or from another set, and never
+  open the locked test set while writing evaluation tasks.
 - **Tie tasks to the business outcome.** Read `docs/approach.md` section 1 first. Prefer tasks that
   mirror the decision the system supports, scored at the level the customer judges.
 - **Ground every key in the source.** Find the answer yourself and record where it is (path:line)

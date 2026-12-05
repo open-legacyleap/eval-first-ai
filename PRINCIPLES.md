@@ -44,6 +44,9 @@ section once they have proved themselves.
 14. **Observe everything: cost and duration beside every metric.** Trace each request through
     every stage, tool and model call, and report cost and duration next to quality, in evaluation
     and in production.
+15. **Human review builds the datasets; keep them apart.** Capture every review and its final,
+    corrected outcome, turn it into ground truth, and keep training, evaluation, test and golden
+    sets separate so the signals stay true. Show reviewers exactly where review is needed.
 
 ## 1. Start from the decision and the measurement
 
@@ -140,11 +143,38 @@ section once they have proved themselves.
   any pipeline.
 - **Always include a plain baseline.** Keep models swappable in the evaluation harness, and always
   compare against a strong general model given only the domain guidelines.
-- **Datasets with discipline.** Keep training, validation, a locked test set and a golden
-  regression set apart; split by entity, never by fragment; cover every pattern; use agreement
-  between two people as the ceiling.
-- **Production corrections are the real ground truth.** Capture every human correction
-  automatically, feed it into the golden set, and watch the key metric in production every day.
+
+### Datasets and human feedback
+
+- **Ground truth first, then separate sets, each with one job.**
+
+  | Set | Its job | Rules |
+  |---|---|---|
+  | Ground truth | The confirmed correct answers every other set is drawn from | Each label records who confirmed it, when, and from what source |
+  | Training and examples | What the system learns from or is prompted with | Never overlaps the evaluation, test or golden sets |
+  | Evaluation (development) set | Compare and tune during iterations | Tune against it freely; expect it to flatter you over time |
+  | Locked test set | The numbers you decide on and report | Run rarely; never inspected case by case while tuning; replaced, not edited |
+  | Golden regression set | Hard cases and past failures that must keep passing | Grows with every fixed failure; runs on every change |
+
+- **Keep them apart, or the signal lies.** Tuning prompts, thresholds or examples on the test set
+  turns it into an evaluation set, and its numbers then overstate. When that happens, say so and
+  build a new test set. Split by entity (the same document, customer or case never in two sets),
+  remove near-duplicates across sets, and check for leakage before each run.
+- **Cover every pattern,** including the rare and costly ones, and say how many cases of each the
+  targets need.
+- **Capture every human review automatically.** Record the system's output, what the reviewer
+  changed, the final corrected outcome, a reason code, who and when, and the time it took. Build
+  the capture into the review screen, not as an extra step.
+- **Production reviews become the golden data.** The final corrected outcome is the label. On a
+  schedule, add reviewed production cases: past failures to the golden set, most of the rest to the
+  evaluation and training sets, and a held-back sample towards the next test set. Record the
+  source and date of every case, and remove duplicates.
+- **Measure the reviewers too.** Have two people review a sample independently. Their agreement is
+  the ceiling for the system; where they disagree, the rules are unclear, so resolve them with the
+  domain owner before tuning anything.
+- **Weak signals are not ground truth.** Thumbs, edits and overrides from users are useful for
+  finding problems; they become labels only after a review.
+- **Version the datasets** with the results, and watch the key metric in production every day.
 
 ### Evaluate every component, not only the end
 
@@ -263,6 +293,12 @@ section once they have proved themselves.
   exactly what the business needs to see.
 - **Keep the model's uncertainty.** Don't force yes or no: add a "needs review" state and route low
   confidence or high risk to people.
+- **Show where review is needed, and why.** Every output carries a review flag with its reason:
+  low confidence, failed verification, an anomaly, a high-stakes decision or an input unlike
+  anything seen before. Highlight the exact field or claim and the source evidence behind it, so
+  reviewers check what is uncertain instead of redoing everything. Track how often review changes
+  the outcome, per reason: where it rarely does, sample less; where it often does, fix the stage
+  upstream.
 - **A refuter, not a judge.** A model asked to judge tends to agree. One asked to prove an answer
   wrong raises precision, and when it errs it only sends more cases to review.
 - **Sanity-check the data itself.** Flag extracted values that don't fit together (rules you can

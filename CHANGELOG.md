@@ -12,6 +12,10 @@ All notable changes to this project are documented here. The format follows
   guardrails, starting points by kind of system) and evaluating every component (stage and tool
   evaluations, tracing, blaming the first wrong stage).
 - Skills: `choose-metrics`, `component-evals`.
+- Principle 15, datasets and human feedback: ground truth and separate training, evaluation, locked
+  test and golden sets; capturing every human review; reviewed production outcomes as golden data;
+  reviewer agreement; review flags that say where and why review is needed. A datasets table in
+  the approach template.
 - Principle 14, observability: cost and duration beside every metric, one trace per request,
   per-stage breakdowns, budgets as targets, production dashboards and drift alerts. Templates,
   the eval runner and the reporting skill record and report cost and duration.
