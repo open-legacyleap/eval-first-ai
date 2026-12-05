@@ -27,6 +27,9 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- Positioned as **Eval-Driven Development (EDD)**: README with a "What is EDD" section (EDD
+  compared with test-driven development, and the EDD loop), principles title and intro, plugin
+  and marketplace descriptions.
 - `PRINCIPLES.md` reorganised: the summary has one line per section, in the same order, and the
   sections above are sections of their own. Skills point to the new section numbers.
 

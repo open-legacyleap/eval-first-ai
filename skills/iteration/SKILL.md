@@ -1,6 +1,6 @@
 ---
 name: iteration
-description: Run one eval-driven iteration - read where we are, write target metrics first, write and run the evaluation before the code, build the thinnest faithful version, review, re-measure, and close only when targets pass. Use when planning the next piece of work, starting or closing an iteration, or when someone asks "what should we build next?".
+description: Run one Eval-Driven Development (EDD) iteration - read where we are, write target metrics first, write and run the evaluation before the code, build the thinnest faithful version, review, re-measure, and close only when targets pass. Use when planning the next piece of work, starting or closing an iteration, or when someone asks "what should we build next?".
 ---
 
 # One iteration

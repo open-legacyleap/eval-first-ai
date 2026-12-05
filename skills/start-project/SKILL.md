@@ -1,9 +1,9 @@
 ---
 name: start-project
-description: Set up a new or existing repository to work eval-first - write the business outcome and metrics, then add CLAUDE.md, docs/approach.md, a decision-record template, open questions, evaluation targets and tasks, a guard config and a tracker from this plugin's templates. Use when starting an AI project, adopting eval-driven development in an existing repo, or when someone asks to "set up the eval-first way of working".
+description: Set up a new or existing repository for Eval-Driven Development (EDD) - write the business outcome and metrics, then add CLAUDE.md, docs/approach.md, a decision-record template, open questions, evaluation targets and tasks, a guard config and a tracker from this plugin's templates. Use when starting an AI project, adopting EDD in an existing repo, or when someone asks to "set up eval-driven development".
 ---
 
-# Start a project the eval-first way
+# Start a project with Eval-Driven Development (EDD)
 
 Principles: `${CLAUDE_PLUGIN_ROOT}/PRINCIPLES.md`. Templates: `${CLAUDE_PLUGIN_ROOT}/templates/`.
 
@@ -63,7 +63,7 @@ shows the format; delete it once the real suite exists.
 
 ## 4. Record the first decision
 
-Write `docs/adr/0001-eval-first.md` from the template: the outcome, the metrics, the approaches to
+Write `docs/adr/0001-eval-driven-development.md` from the template: the outcome, the metrics, the approaches to
 compare, and that the project builds in passes with evaluations before code. Status: Proposed.
 
 ## 5. Report

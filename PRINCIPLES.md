@@ -1,7 +1,9 @@
-# Principles for building AI solutions
+# Eval-Driven Development (EDD): principles for building AI solutions
 
-How we build AI solutions, written so it applies to any project: products, client engagements,
-internal tools. It is meant to grow.
+Eval-Driven Development (EDD) writes the evaluation before the AI system: start from the business
+outcome, define the metrics, measure, then improve in measured iterations. These are its principles,
+written so they apply to any project: products, client engagements, internal tools. They are meant
+to grow.
 
 **How to add to it.** One principle per bullet: a short bold claim, then one or two sentences on
 what to do and why. New ideas go into the [Ideas inbox](#ideas-inbox) first; move them into a
@@ -12,7 +14,7 @@ section once they have proved themselves.
 Each line summarises the section of the same number below.
 
 1. **Start from the decision and the measurement.** Write down the business outcome and the
-   decision it supports, define the metrics, measure, then improve: eval-driven development.
+   decision it supports, define the metrics, measure, then improve: Eval-Driven Development.
    Targets and evaluations come before the code, and you choose which error is the costly one.
 2. **Choose metrics that move with the outcome.** Read real failures first, link each metric to
    the outcome in a chain, check that proxies really move it, and pair every target with a
@@ -57,7 +59,7 @@ rescue a struggling one.
 
 - **Business outcome, metrics, measure, improve.** Write down the business outcome in plain words.
   Define the metrics that show it. Measure where you are today. Then improve the system against
-  those metrics and measure again. This is eval-driven development: the system evolves in measured
+  those metrics and measure again. This is Eval-Driven Development: the system evolves in measured
   iterations, and every change is judged by whether it moves the metrics.
 - **Targets before work.** Each iteration starts by writing its target metrics: a metric, an
   operator, and a value or a threshold relative to a baseline. A metric never measured counts as

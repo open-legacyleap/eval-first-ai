@@ -1,14 +1,15 @@
 {
   "name": "eval-first-ai",
   "version": "0.1.0",
-  "description": "Eval-first principles for building AI solutions, as Claude Code skills, agents, a guard hook and project templates: business outcome, metrics, measure, improve.",
+  "description": "Eval-Driven Development (EDD) for AI solutions: business outcome, metrics, measure, improve. Claude Code skills, agents, a guard hook and project templates.",
   "author": {
     "name": "Rajat Singhal, Legacyleap"
   },
   "license": "Apache-2.0",
   "keywords": [
-    "evaluation",
     "eval-driven-development",
+    "edd",
+    "evaluation",
     "ai-engineering",
     "adr",
     "agents",

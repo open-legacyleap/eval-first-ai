@@ -1,6 +1,6 @@
 {
   "name": "eval-first-ai",
-  "description": "Eval-first principles for building AI solutions, as a Claude Code plugin.",
+  "description": "Eval-Driven Development (EDD) for AI solutions, as a Claude Code plugin.",
   "owner": {
     "name": "Rajat Singhal, Legacyleap"
   },
@@ -8,7 +8,7 @@
     {
       "name": "eval-first-ai",
       "source": "./",
-      "description": "Eval-first principles for building AI solutions: skills, agents, a guard hook and project templates."
+      "description": "Eval-Driven Development (EDD) for AI solutions: skills, agents, a guard hook and project templates."
     }
   ]
 }

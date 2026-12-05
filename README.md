@@ -2,8 +2,10 @@
 
 # eval-first-ai
 
+### Eval-Driven Development (EDD) for AI solutions
+
 **Business outcome → metrics → measure → improve.**
-Eval-driven principles for building AI solutions, packaged as a Claude Code plugin.
+The principles of EDD, packaged as a Claude Code plugin.
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-0.1.0-informational.svg)](CHANGELOG.md)
@@ -11,9 +13,10 @@ Eval-driven principles for building AI solutions, packaged as a Claude Code plug
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB.svg?logo=python&logoColor=white)](hooks/guard.py)
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-brightgreen.svg)](hooks/guard.py)
 [![CI](https://github.com/open-legacyleap/eval-first-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/open-legacyleap/eval-first-ai/actions/workflows/ci.yml)
+[![EDD](https://img.shields.io/badge/method-Eval--Driven%20Development-8A2BE2.svg)](#what-is-eval-driven-development)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-[Overview](#overview) · [Principles](#the-principles) · [Quick start](#quick-start) ·
+[Overview](#overview) · [What is EDD](#what-is-eval-driven-development) · [Principles](#the-principles-of-edd) · [Quick start](#quick-start) ·
 [What's inside](#whats-inside) · [How it works](#how-it-works) · [Contributing](#contributing)
 
 </div>
@@ -23,8 +26,9 @@ Eval-driven principles for building AI solutions, packaged as a Claude Code plug
 ## Overview
 
 Most AI projects fail quietly: a demo looks good, a number goes into a slide, and nobody can say
-whether the system actually moves the business outcome it was built for. **eval-first-ai** is a way
-of working that prevents that, and a toolkit that makes AI coding agents work the same way.
+whether the system actually moves the business outcome it was built for. **Eval-Driven Development
+(EDD)** is a way of working that prevents that, and **eval-first-ai** is the toolkit that makes AI
+coding agents work the same way.
 
 - **Outcome first.** Write down the business outcome and the decision it supports, then the
   metrics that show it, before any code.
@@ -35,7 +39,30 @@ of working that prevents that, and a toolkit that makes AI coding agents work th
 - **People decide, agents work.** Agents build, measure and report; requirements, spending and
   publishing stay human decisions, and guard rails are enforced by hooks rather than memory.
 
-It ships as:
+## What is Eval-Driven Development?
+
+Test-driven development writes the test before the code. **Eval-Driven Development writes the
+evaluation before the AI system,** and lets measurements, not demos, decide what gets built next.
+
+| | Test-driven development | Eval-Driven Development |
+|---|---|---|
+| Starts from | A failing test | A business outcome, its metrics and a failing evaluation |
+| Checks | Pass or fail on exact behaviour | Scores on real tasks: quality, cost and duration, against baselines |
+| Handles | Deterministic code | Models that are probabilistic, drift and can be confidently wrong |
+| Done when | Tests pass | Targets pass on a locked test set, seen working on real input |
+
+The EDD loop:
+
+1. **Outcome.** Write down the business outcome and the decision the system supports.
+2. **Metrics.** Choose metrics that move with the outcome, each with a guardrail, and set targets.
+3. **Evaluate first.** Build the evaluation (end to end and per component) and measure the
+   baselines before writing the system.
+4. **Build thin.** Build the thinnest version that works end to end.
+5. **Measure.** Re-run the evaluations: quality, cost and duration, against the baselines.
+6. **Improve.** Work on whatever the measurements show is weakest; human reviews feed the
+   datasets. Repeat in measured iterations.
+
+## What ships
 
 | | |
 |---|---|
@@ -45,7 +72,7 @@ It ships as:
 | 🛡️ **1 guard hook** | Blocks edits to sealed evidence and `git add` of sensitive data |
 | 📁 **Templates** | `CLAUDE.md`, an approach document, decision records, evaluation targets and tasks, a tracker |
 
-## The principles
+## The principles of EDD
 
 1. **Start from the decision and the measurement.** Business outcome, metrics, measure, improve.
 2. **Choose metrics that move with the outcome,** each paired with a guardrail.
@@ -120,7 +147,7 @@ without overwriting existing files.
 
 | Skill | Use it to |
 |---|---|
-| `start-project` | Set up a repository eval-first: outcome and metrics first, then templates |
+| `start-project` | Set up a repository for EDD: outcome and metrics first, then templates |
 | `choose-metrics` | Build the metric chain from business outcome to components, with guardrails |
 | `component-evals` | Trace each stage and tool (including MCP tools), evaluate each, find the first failing stage |
 | `iteration` | Run one iteration: targets, evaluation before code, build thin, re-measure, close |
