@@ -19,6 +19,8 @@ Running:
   answer from the records and extrapolate. Report the estimate and stop unless the brief approves
   that spend.
 - Check each approach actually used its tools.
+- Record tokens, cost, duration, retries and errors per task, stage and tool call under the run id,
+  and report them next to every score.
 - Run long jobs in the background with a log; never poll in a loop.
 - Never overwrite stored results, edit run records or touch a sealed evidence bundle.
 

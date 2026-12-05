@@ -41,6 +41,9 @@ section once they have proved themselves.
     it can't be gamed.
 13. **Evaluate every component, not only the end.** Write an evaluation at the input and output of
     each stage and each tool, so a failure points to the stage that caused it.
+14. **Observe everything: cost and duration beside every metric.** Trace each request through
+    every stage, tool and model call, and report cost and duration next to quality, in evaluation
+    and in production.
 
 ## 1. Start from the decision and the measurement
 
@@ -161,6 +164,27 @@ section once they have proved themselves.
   can and run them in CI. Run the end-to-end suite less often, on the locked set.
 - **Components passing alone is not enough.** Stages that pass one by one can still fail together,
   and the customer judges the end result. Keep the end-to-end score as the one that decides.
+
+### Observability: cost and duration beside every metric
+
+- **Every score travels with its cost and duration.** For each run, task, stage and tool call,
+  record tokens (input, cached, output), money, wall-clock time, retries and errors. A quality gain
+  that doubles cost or latency is a trade-off for someone to decide, not a win.
+- **One trace per request.** Carry one run id through every stage, tool call and model call, with
+  the model and prompt versions. Use the same trace shape in evaluation and production, so an
+  evaluation failure and a production incident read the same way.
+- **Break cost and duration down by stage.** The total says how much; the breakdown says where to
+  cut. Report the 50th and 95th percentiles, not the mean: retries and timeouts hide in the tail.
+- **Budgets are targets.** Put cost and latency budgets in the targets next to the quality
+  targets, per request and per stage. A run over budget fails like a run below accuracy.
+- **Watch production, not only the test set.** Show the core metric, cost per correct result,
+  95th-percentile latency, error and retry rates and the share sent to review on one dashboard.
+  Score samples of live traffic with the same component evaluations, and alert when the input mix
+  or a metric drifts.
+- **Use standard tooling.** Emit standard traces (for example OpenTelemetry) and plug into the
+  tracing and cost tools the organisation already runs before building a dashboard of your own.
+- **Traces hold data too.** Traces of customer requests follow the same rules as the data: kept
+  where it is allowed to live, sensitive fields masked, with a retention period.
 
 ## 3. Spend deliberately
 
@@ -375,5 +399,3 @@ proved themselves.
 - **Version everything a result depends on together.** Prompts, models, tool descriptions,
   datasets and code get one version id, stored with every result, so any number can be
   reproduced. (2026-12-05)
-- **Watch production, not only the test set.** Sample live inputs and outputs, score them with the
-  same component evaluations, and alert when the input mix or a metric drifts. (2026-12-05)

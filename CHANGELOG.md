@@ -12,10 +12,12 @@ All notable changes to this project are documented here. The format follows
   guardrails, starting points by kind of system) and evaluating every component (stage and tool
   evaluations, tracing, blaming the first wrong stage).
 - Skills: `choose-metrics`, `component-evals`.
+- Principle 14, observability: cost and duration beside every metric, one trace per request,
+  per-stage breakdowns, budgets as targets, production dashboards and drift alerts. Templates,
+  the eval runner and the reporting skill record and report cost and duration.
 - Section 6: use traditional ML for decisions on extracted fields, and detect anomalies in extracted
   fields; matching rows in the metrics table.
-- Three ideas in the Ideas inbox: evaluate the evaluator, version everything together, watch
-  production.
+- Two ideas in the Ideas inbox: evaluate the evaluator, version everything together.
 - Issue templates for principles and plugin changes, a pull request template, and a fuller
   contributing guide.
 

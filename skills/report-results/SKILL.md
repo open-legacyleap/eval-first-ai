@@ -15,8 +15,8 @@ Numbers come from the run records or a recompute script, never from memory. Prin
 2. **Setup:** application or dataset, number of tasks and repeats, approaches compared, model and
    harness versions, what was built at test time, run dates.
 3. **Results:** accuracy at the level the customer judges, reliability (right in every repeat;
-   worst repeat), claim precision, cost per answer and per correct answer, latency p50/p90, tool
-   use. State the aggregation rule (for example median per task, then mean over tasks).
+   worst repeat), claim precision, cost per answer and per correct answer, duration p50/p95 (by
+   stage where traced), tool use. State the aggregation rule (for example median per task, then mean over tasks).
 4. **What holds:** paired differences with confidence intervals. Separate "significant" from
    "better in the data, within noise".
 5. **Caveats, always:**

@@ -2,8 +2,9 @@
 
 <One or two sentences: what this project builds, for whom, and the business outcome it must move.>
 
-**What the system must do** is in `docs/requirements.md`. **How we work** is in `docs/approach.md`: the bet, the evaluation method, the evidence rules and
-the lessons learned. Read it before planning work, running an evaluation or stating results.
+**What the system must do** is in `docs/requirements.md`. **How we work** is in
+`docs/approach.md`: the bet, the evaluation method, the evidence rules and the lessons learned.
+Read it before planning work, running an evaluation or stating results.
 
 ## Rules
 
@@ -15,8 +16,10 @@ the lessons learned. Read it before planning work, running an evaluation or stat
 - **Report honestly.** State the aggregation rule, significance, unconfirmed keys, what was built
   at test time and what was not evaluated (`/eval-first-ai:report-results`).
 - **Ask before spending or publishing.** Pilot, estimate and ask before any evaluation run
-  expected to cost more than <$ threshold>. Never create or push repositories, or send anything outside, without a yes from
-  <spend and publishing owner>.
+  expected to cost more than <$ threshold>. Never create or push repositories, or send anything
+  outside, without a yes from <spend and publishing owner>.
+- **Cost and duration beside every score.** Every result reports cost and duration (50th and 95th
+  percentile) next to the quality metrics, broken down by stage.
 - **Requirements are binding.** Don't replace a required behaviour with a "simpler equivalent".
   Read its *Why* in `docs/requirements.md`. If you disagree, add it to `docs/open-questions.md`.
 - **`[NEEDS INPUT]` means undecided.** Keep the choice behind an interface or a setting, mark it,
@@ -27,9 +30,8 @@ the lessons learned. Read it before planning work, running an evaluation or stat
   until their stage lands.
 - **Done means seen working** on real input, and the readiness check passes: `<check command>`
   plus one end-to-end run on a real case.
-- **Customer data never enters git.** <List the ignored folders, e.g. `data/customer/`>, and `.evals/` (run
-  records and task suites built from sensitive data).
-  Use made-up examples in docs, tests and commit messages. Never reproduce credentials.
+- **Customer data never enters git.** <List the ignored folders, e.g. `data/customer/`>, and
+  `.evals/` (run records and task suites built from sensitive data). Use made-up examples in docs, tests and commit messages. Never reproduce credentials.
 - **Sealed evidence is never modified.** A new evaluation gets a new dated bundle.
 - **Built versus planned.** Describe only what exists and has been checked in the code.
 

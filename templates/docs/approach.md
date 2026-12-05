@@ -1,8 +1,8 @@
 # How we build <project name>
 
-This document says *how we work* and *why*. The requirements (`docs/requirements.md`) say what the system must do; the
-decision records (`docs/adr/`) record decisions. Read this before you plan work, run an evaluation
-or make a claim about results.
+This document says *how we work* and *why*. The requirements (`docs/requirements.md`) say what
+the system must do; the decision records (`docs/adr/`) record decisions. Read this before you plan
+work, run an evaluation or make a claim about results.
 
 ## 1. The business outcome and the bet
 
@@ -48,7 +48,9 @@ A metric never measured counts as failing.
 - **Before a run:** questions and keys confirmed by a person; record what was built; pin models,
   harness, settings and prompts.
 - **Measures:** <accuracy at the level the customer judges>, claim precision, reliability across
-  repeats, cost per answer and per correct answer, latency, tool use.
+  repeats, cost per answer and per correct answer, duration (50th and 95th percentile), tool use.
+- **Observability:** every run, stage, tool call and model call is traced under one run id with
+  tokens, cost, duration, retries and errors. Traces live in <where traces are kept>.
 - **Rules:** at least 3 repeats; state the aggregation rule (for example median per task, then mean
   over tasks); paired comparisons; separate significant from within-noise.
 - **After a run:** every summary states unconfirmed keys, post-hoc questions, the judge's model

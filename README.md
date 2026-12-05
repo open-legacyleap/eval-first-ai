@@ -65,6 +65,7 @@ It ships as:
 12. **Choose metrics that move with the outcome,** each paired with a guardrail.
 13. **Evaluate every component, not only the end,** so a failure points to the stage or tool that
     caused it.
+14. **Observe everything:** cost and duration beside every metric, in evaluation and production.
 
 Read the full text, with the reasons behind each, in **[PRINCIPLES.md](PRINCIPLES.md)**.
 

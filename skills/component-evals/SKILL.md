@@ -12,7 +12,7 @@ the end").
    and an example, made up if the real one is sensitive), and every tool an agent can call (MCP
    tools, functions, APIs) with its arguments and result. Read the code, not the docs.
 2. **Trace.** Make sure each stage logs its input and output, and each tool call its arguments,
-   result, error and latency, under one run id. Traces of customer data go in the ignored folder.
+   result, error, tokens, cost and duration, under one run id. Traces of customer data go in the ignored folder.
    If tracing is missing, add the thinnest version first; nothing else works without it.
 3. **Write a stage evaluation at each boundary.** For each stage: a few cases of "given this input,
    the output must ..." with keys grounded in the source (use the `eval-designer` agent). Put them

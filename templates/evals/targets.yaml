@@ -34,9 +34,13 @@ success:
     value: 0.60
     group: costly
     proposed: true
-  - metric: cost_per_correct_answer_usd
+  - metric: cost_per_correct_answer_usd   # budgets are targets too
     op: "<="
     value: 0.10
+    proposed: true
+  - metric: latency_p95_seconds
+    op: "<="
+    value: 10
     proposed: true
 
 current: iteration-1
