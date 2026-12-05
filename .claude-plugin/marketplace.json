@@ -1,0 +1,14 @@
+{
+  "name": "eval-first-ai",
+  "description": "Eval-first principles for building AI solutions, as a Claude Code plugin.",
+  "owner": {
+    "name": "Rajat Singhal, Legacyleap"
+  },
+  "plugins": [
+    {
+      "name": "eval-first-ai",
+      "source": "./",
+      "description": "Eval-first principles for building AI solutions: skills, agents, a guard hook and project templates."
+    }
+  ]
+}

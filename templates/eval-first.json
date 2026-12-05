@@ -1,0 +1,4 @@
+{
+  "sensitive_paths": ["data/customer", ".evals"],
+  "sealed_bundle_pattern": "bundle-\\d{4}-\\d{2}-\\d{2}"
+}

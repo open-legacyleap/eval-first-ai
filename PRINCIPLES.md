@@ -1,0 +1,305 @@
+# Principles for building AI solutions
+
+How we build AI solutions, written so it applies to any project: products, client engagements,
+internal tools. It is meant to grow.
+
+**How to add to it.** One principle per bullet: a short bold claim, then one or two sentences on
+what to do and why. New ideas go into the [Ideas inbox](#ideas-inbox) first; move them into a
+section once they have proved themselves.
+
+## The principles in short
+
+1. **Measure first, then build.** Write down the business outcome, define the metrics that show
+   it, measure, then improve them: eval-driven development. Questions, answers and target numbers
+   come before the code and before any run. A feature that doesn't show up in a measurement is a
+   hypothesis.
+2. **Beat the alternatives, not just yourself.** Compare against doing nothing special and against
+   the best existing tools, on the same tasks, model and setup. Only the thing you built changes.
+3. **Report only what the data supports.** Every number comes with its rule, its caveats and what
+   was not tested. Say what is built and what is only planned.
+4. **Ask before spending or publishing.** Pilot, measure the unit cost, extrapolate, then ask.
+5. **Decide in writing; keep undecided things undecided.** Every decision gets a short record. An
+   open question stays visible and configurable, never answered quietly in code.
+6. **Thin, not fake.** Get the whole flow working end to end early, in passes. Cut depth, never the
+   rules that make the system trustworthy.
+7. **Deterministic first; models where needed, and checked.** What a model produces is verified
+   before it is trusted. What can't be verified is withheld and logged, not hidden.
+8. **Customer data stays out of shared places.** Made-up examples everywhere; guard rails enforced
+   by tools, not memory.
+9. **Done means seen working on real input,** and a readiness check says it is fit to use.
+10. **AI does the work; people decide.** Agents propose, build, measure and report. Requirements,
+    thresholds, spending and anything sent outside are human calls. An agent's report is a claim
+    until checked.
+11. **Start from the decision, and choose which error matters.** Define what the output must
+    contain to make the business decision, then work backwards through the pipeline. You cannot
+    optimize both kinds of error at once: write the business priority in plain words, then turn it
+    into the one metric everything is tuned and measured against.
+
+## 1. Start from the decision and the measurement
+
+- **Business outcome, metrics, measure, improve.** Write down the business outcome in plain words.
+  Define the metrics that show it. Measure where you are today. Then improve the system against
+  those metrics and measure again. This is eval-driven development: the system evolves in measured
+  iterations, and every change is judged by whether it moves the metrics.
+- **Targets before work.** Each iteration starts by writing its target metrics: a metric, an
+  operator, and a value or a threshold relative to a baseline. A metric never measured counts as
+  failing.
+- **Evaluation before code.** Write the evaluation for a capability and run it (failing, or on the
+  baselines) before writing the code that should pass it.
+- **People confirm the answer keys before any run.** Keys are grounded in the source material, and
+  whoever writes them doesn't see results. Questions written after seeing which approach fails are
+  the weakest evidence; label them if you add them.
+- **Cover what users really ask,** including traps (questions about things that don't exist) and
+  questions a simple search can't answer reliably. Keep some easy ones as a floor.
+- **Prove the core small before going wide.** One small, real case end to end first; scale,
+  integrations and the expensive full build wait until the core is proven.
+- **Don't lose what was learned the hard way.** Before replacing a system that works in production,
+  audit it from its code, not its docs: keep, adapt or drop each capability, with a reason and an
+  owner.
+- **Reuse what the organisation already has.** If a team already runs cost tracking, observability
+  or an intake pipeline, plug into it. Ask for access; never guess endpoints or keys.
+- **Account for every input.** No silent information loss: each input is processed, kept whole, or
+  excluded with a stated reason.
+- **Define the output before optimizing any stage.** List what each decision needs (fields,
+  evidence, where it comes from), then work out what each stage of the pipeline must get right.
+  Until the output is defined, no stage can be tuned.
+
+## 2. Evaluate honestly
+
+- **Like for like.** Same tasks, harness, model, settings and prompts for every approach compared.
+  Pin and record model and harness versions per run; changing any of them is a new configuration.
+- **Know what you measured.** Record which parts of the system existed at test time. A score from a
+  partial build is a score of that build, not of the product.
+- **Check the tool was actually used.** A configuration's name is not evidence. Report each
+  approach's tool use beside its score, and keep the approaches isolated from each other.
+- **Repeats and significance.** At least three repeats per task. State the aggregation rule with
+  every headline number. Use paired comparisons, and separate "significant" from "better in the
+  data, within noise".
+- **More than accuracy.** Precision of claims, validity of citations, reliability across repeats
+  (the worst repeat), cost per answer and per correct answer, latency, effort.
+- **Caveats come unasked:** unconfirmed keys, questions added after the fact, a judge from the same
+  model family, partial builds, the tested path versus the deployed path, what wasn't evaluated,
+  what the cost includes.
+- **"Provisional" is a label, not an apology.** Report results on unconfirmed keys, marked
+  provisional.
+- **Built versus planned.** Describe only what exists and has been checked; everything else is
+  planned.
+- **Seal results that leave the team:** raw runs, inputs and a script that recomputes every number,
+  with a hash manifest and a trusted timestamp. Never edit a sealed bundle; a new evaluation gets a
+  new one.
+- **Be willing to throw a result away.** When the method turns out flawed, set the report aside, fix
+  the evaluation and produce a fresh one.
+- **Review automatic checkers too.** Look at what a new measure flags before trusting it.
+- **An adversarial reviewer reads every claim before it is shared,** and offers the strongest
+  wording the data supports.
+- **Measure at the level the customer judges.** If a result is right only when every part is right,
+  per-part accuracy hides the truth: 90% per check across 10 checks is about 35% of results fully
+  correct.
+- **Target the costly error explicitly.** Decide which mistake is expensive (a wrong "pass" versus
+  an extra review), set a target on it, and accept the trade-off on the other side.
+- **Consistency before accuracy.** If the same input gives different answers across runs, the
+  instructions contradict each other. Resolve the rules with the domain owner first; they outlast
+  any pipeline.
+- **Always include a plain baseline.** Keep models swappable in the evaluation harness, and always
+  compare against a strong general model given only the domain guidelines.
+- **Datasets with discipline.** Keep training, validation, a locked test set and a golden
+  regression set apart; split by entity, never by fragment; cover every pattern; use agreement
+  between two people as the ceiling.
+- **Production corrections are the real ground truth.** Capture every human correction
+  automatically, feed it into the golden set, and watch the key metric in production every day.
+
+## 3. Spend deliberately
+
+- **Smoke, pilot, estimate, ask, full run.** One item, then five to ten; cost per item from the
+  records; extrapolate; ask before anything beyond a small trial.
+- **Cost is a first-class measure.** Count input, cached and output tokens; report judges,
+  embeddings and build cost apart from answer cost; say whether it is list price or the real bill.
+- **Look at what is slow or expensive before scaling it.** A slow trial usually has one cause.
+- **Spend only where it buys evidence.** While iterating, run only what you are improving;
+  baselines join the full evaluation.
+- **Prefer cheaper interfaces.** An API with a thin local client first; heavier agent protocols as
+  a thin wrapper when needed.
+- **Private model endpoints for customer data:** managed private endpoints or local models, not
+  public APIs.
+- **Train last, cheapest first.** Prompts and routing, then supervised fine-tuning, then preference
+  tuning on human corrections, then reinforcement learning with rewards that can be checked
+  automatically, asymmetric penalties, and a reward for saying "not sure".
+
+## 4. Decide in writing
+
+- **Every decision gets a decision record (ADR)** in a fixed shape: status, date, who decides,
+  related requirements; then context with evidence, options, the decision (numbered and specific),
+  and consequences (measured cost, what is still open). Agents may propose; a person accepts.
+- **Requirements change in the same commit as the code.** If the code does something the
+  requirements don't describe, the requirements are behind; fix them in that change.
+- **Requirements carry their "Why".** Nobody replaces one with a "simpler equivalent". If you
+  disagree, raise it in an open-questions list.
+- **Undecided means undecided.** Keep the choice behind an interface or a setting, mark it
+  `[NEEDS INPUT]`, and link the open question.
+- **Enforce structure, don't hope for it.** Module boundaries are checked in the build; changing one
+  needs a decision record.
+- **Ideas are inputs, not decisions.** New thinking goes into notes with an honest assessment (what
+  exists, what it would take). It becomes a decision record when decided, and a tracker item when it
+  becomes work.
+- **Options, a recommendation, then a choice.** Present a few options with a recommendation and the
+  principle behind it.
+- **Platform over product.** Publish contracts others can build against, and keep storage and
+  models behind interfaces so they can be swapped.
+
+## 5. Build in thin, real passes
+
+- **Passes, not stages.** Pass 1 is a walking skeleton: every part thin but working, end to end, on
+  one real case. Later passes deepen whatever the evaluations show is weakest. Design flaws show up
+  early.
+- **Thin, not fake.** Cut depth, never invariants. A behaviour not yet built is left out with its
+  test skipped, not imitated by a shortcut.
+- **Visible from day one.** You should be able to watch the working system grow, and see a long
+  job's progress stage by stage, with cost so far.
+- **One case end to end, then generalise.** Fully working on one pattern beats slightly better on
+  all of them.
+
+## 6. Trust models only where checked
+
+- **Deterministic first.** Use rules, parsers and plain code wherever they can do the job; they are
+  complete, repeatable and free.
+- **Use models where judgment is needed, and verify what they produce.** Nothing a model says enters
+  the system of record unless it passes a check against the source.
+- **Unverified output is flagged, not trusted.** What fails verification is kept out of decisions
+  and sent for review.
+- **Human review is part of the product.** Design it against review fatigue: route people to where
+  the risk is, and sample the rest.
+- **Models structure, rules decide.** Use models mainly to turn unstructured input into structured
+  data; make the decision with rules or classic ML, and use models again as reviewers.
+- **Keep the model's uncertainty.** Don't force yes or no: add a "needs review" state and route low
+  confidence or high risk to people.
+- **A refuter, not a judge.** A model asked to judge tends to agree. One asked to prove an answer
+  wrong raises precision, and when it errs it only sends more cases to review.
+- **Sanity-check the data itself.** Flag extracted values that don't fit together, and check
+  structural invariants such as full coverage of the input and no overlaps.
+
+## 7. Protect data
+
+- **Customer data never enters shared repositories.** Customer inputs, run records and built
+  artefacts live in ignored, local folders. Docs, tests and commit messages use made-up examples.
+- **Never reproduce credentials** found in customer material.
+- **Anonymise anything that leaves the team** ("application A"). Evidence that quotes customer
+  material stays internal, with people cleared for that customer, in an access-controlled place.
+- **Narrow access for sensitive work.** Unfiled inventions and similar material get their own
+  private repository, not the one everyone clones.
+- **Never overwrite a version** of a sensitive document; add a new one.
+- **Enforce with tools, not reminders:** hooks, ignore files, a scan before moving material.
+
+## 8. What done means
+
+- **Done includes seeing it work** on real input, on a screen, report or command, with a note of
+  what works and what is still to come.
+- **Readiness gates.** A built system is ready only when named gates pass. A gate with nothing to
+  check is reported as vacuous, not as passed.
+- **Never claim done while a target fails.** Close an iteration with a short status: met, failing,
+  what we learned.
+- **Never delete an invariant test.** Skip it until its stage lands, then un-skip it.
+- **The tested path must be the deployed path** before making claims about deployment.
+- **Judge by the quality of the final output** when comparing an old system with a new one.
+
+## 9. AI agents as a team
+
+- **Put the method in the repository, not in people's heads.** A short rules file for the agent
+  (`CLAUDE.md`), an approach document with the method and its reasons, and agent definitions,
+  skills and hooks, so every person and every AI session works the same way.
+- **One concern per agent, with narrow tools.** Reviewers are read-only. A typical set: a
+  requirements guardian that reviews each change before commit, an evaluation designer who never
+  sees results, an evaluation runner that never exceeds approved spend, and an adversarial results
+  auditor.
+- **Skills are checklists for recurring work,** in order and with the commands: run an iteration,
+  run an evaluation, add a capability end to end, change the requirements, report results.
+- **Hooks enforce the non-negotiables,** such as blocking edits to sealed evidence or staging
+  customer data, with a reason the agent sees.
+- **Narrow briefs:** goal, files, constraints, what done looks like. Separate or long-running work
+  gets its own session; follow-ups go to the session that has the context.
+- **Verify before reporting.** An agent's report is a claim. Check the diff, the numbers or the file.
+- **Review gates before commit:** the checks pass and the guardian has reviewed changes to core code.
+
+## 10. Architecture habits
+
+- **External components behind a published contract.** Specialist pieces live in their own
+  repositories and conform to a contract you publish, so improvements land once and partners can
+  contribute.
+- **Storage-agnostic behind interfaces,** with one conformance suite every backend passes.
+  Conformance is not quality at scale, so measure on real data too.
+- **API first.** A local client and any agent protocol are thin layers over the same core.
+- **One interface, no privileged path.** Your own agents use the same interface as any consumer.
+- **Compute whole-system answers; don't sample them.** Questions about "everything" are answered
+  over the whole model, the same way every time.
+- **State the non-functional requirements up front:** resumable, resilient, scalable, low latency,
+  consistent.
+- **Find the boundary of change.** Separate what is fixed (the questions) from what varies (by
+  customer, source, format). Share the fixed core; put the variation in a rules layer on top.
+- **Use the source's own structure.** Split and link inputs along their real structure, and treat
+  embeddings as one retrieval signal among several (keywords, structure, known anchors).
+
+## 11. Working with AI agents
+
+- **One decision per turn.** An agent ends each step with one clear decision and a recommended
+  default, so a short reply moves the work on.
+- **Review one change at a time.** Don't batch ten changes into one review.
+- **Commit often, and in order.** Docs first, then code. Conventional Commits.
+- **Recommend before building** when asked: refine the requirements and decisions first, code
+  later.
+- **Ask what matters, in one numbered round,** so the answer can be "1. yes 2. no 3. later".
+- **Say what is next, in priority order,** and keep a tracker with statuses and dates.
+- **Capture thinking as input, not as decisions.** When someone thinks aloud, the agent writes it
+  down with an honest assessment of what exists and what it would take.
+- **Answer checks from the records** ("is it fully built?", "what does the cost include?", "which
+  harness is this?"), never from memory.
+- **Plain language:** short sentences, what and why, made-up examples.
+
+## 12. Lessons that became habits
+
+| What happened | Habit it produced |
+|---|---|
+| A tool missing from the agent's allowlist was refused silently | A test keeps the allowlist equal to the tools the server offers |
+| A partial build looked like a full one | Every run records what was built |
+| Two aggregation rules were quoted for the same number | The rule is stated with every headline number |
+| The first automatic checker flagged correct answers | Look at what a new measure flags before trusting it |
+| A cache kept serving results computed before a fix | Restart caches after changing what they compute |
+| Matching on text created false facts | Resolve facts the way the system really runs |
+| An agent had its tools connected and never used them | Report tool use beside every score |
+| A small trial ran far too long because of thousands of failed calls | Look at what is slow before scaling it |
+
+## 13. Starting a new project
+
+1. A short rules file for AI agents (`CLAUDE.md`), pointing to the approach document.
+2. An approach document: the bet, the rules you don't bend, how you build, how you measure, the
+   evidence rules, how you use agents, lessons learned.
+3. A decision-record template and an open-questions list.
+4. Requirements, each with a "Why".
+5. An evaluation folder: tasks with answer keys (unconfirmed until reviewed) and target metrics.
+6. Agents: requirements guardian, evaluation designer, evaluation runner, results auditor.
+7. Skills: run an iteration, run an evaluation, report results, change the requirements.
+8. A guard hook for sealed evidence and sensitive data.
+9. A place to see it working, and a readiness command.
+10. A temporary next-steps tracker with statuses and dates.
+
+The `/eval-first-ai:start-project` skill in this repository does these steps for you.
+
+## 14. Rescuing an AI project that is struggling
+
+- **As-is deep dive before opinions.** Reproduce the pipeline end to end, map the real flow from the
+  code, and list the gaps with evidence.
+- **Two tracks, with dated milestones.** Tactical: fix the top one or two pain points within days.
+  Strategic: the foundation (evaluation pipeline, per-component evals, golden dataset) so
+  improvement becomes systematic. Make each tactical fix a piece of the foundation.
+- **Agree the success metric with the business owner on day one,** and confirm the pain points
+  before solving.
+- **Have a Plan B, validated first.** If the foundation can't land in time, use a stopgap on the
+  hard steps (for example a stronger model or a simpler method), measured on the golden set for
+  accuracy and cost before production.
+- **A repeatable failure process.** Log every failure in one place, tag its cause, fix the pattern
+  (not the case), add it to the golden set, re-run the evals, and release on a schedule.
+
+## Ideas inbox
+
+New ideas land here first, one bullet each, with the date. Move them into a section once they have
+proved themselves.
+
+- *(empty)*

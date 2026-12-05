@@ -1,0 +1,19 @@
+{
+  "name": "eval-first-ai",
+  "version": "0.1.0",
+  "description": "Eval-first principles for building AI solutions, as Claude Code skills, agents, a guard hook and project templates: business outcome, metrics, measure, improve.",
+  "author": {
+    "name": "Rajat Singhal, Legacyleap"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "evaluation",
+    "eval-driven-development",
+    "ai-engineering",
+    "adr",
+    "agents",
+    "skills"
+  ],
+  "homepage": "https://github.com/open-legacyleap/eval-first-ai",
+  "repository": "https://github.com/open-legacyleap/eval-first-ai"
+}

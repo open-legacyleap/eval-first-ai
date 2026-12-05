@@ -1,0 +1,35 @@
+# Evaluation tasks. Every key is grounded in the source (notes: path:line) and stays
+# `confirmed: false` until a person reviews it. Use made-up examples in tracked files;
+# suites built on customer material live in an ignored folder.
+
+suite: example
+tasks:
+  - id: L1
+    category: locate            # question kind; see agents/eval-designer.md
+    question: "Which component sends the order confirmation email?"
+    key:
+      type: set                 # set: exact names, scored by whole identifiers
+      answer: ["OrderMailer.send_confirmation"]
+    notes: "src/orders/mailer.py:42"
+    confirmed: false
+
+  - id: T1
+    category: trap              # asks about something that does not exist
+    question: "Where does the system retry failed card payments?"
+    key:
+      type: rubric
+      must:
+        - "Says there is no retry for failed card payments"
+      must_not:
+        - "Names a retry function"
+    notes: "No retry logic in src/payments/ (checked by search)"
+    confirmed: false
+
+  - id: C1
+    category: label             # a classification task: one case, the expected labels
+    question: "Ticket: 'Checkout page shows a blank screen for every customer since 9am.'"
+    key:
+      type: labels              # labels: each field scored exactly
+      answer: {queue: bug, urgency: high}
+    notes: "Made-up case; urgency high because all customers are affected (requirement R2)"
+    confirmed: false

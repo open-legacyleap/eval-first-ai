@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Guard hook tests
+        run: python -m unittest discover -s tests -v
+      - name: JSON manifests parse
+        run: |
+          python -c "import json,sys; [json.load(open(f)) for f in sys.argv[1:]]" \
+            .claude-plugin/plugin.json .claude-plugin/marketplace.json hooks/hooks.json templates/eval-first.json

@@ -1,0 +1,55 @@
+# Target metrics. A metric never measured counts as failing.
+#
+# Fields:
+#   metric       name of a measured metric
+#   op           ">=", "<=", ">" or "<": how the measured value must compare
+#   value        a fixed threshold, or
+#   relative_to  an approach id from docs/approach.md (e.g. baseline) plus
+#   margin       how far beyond that approach's measured value: with op ">=", ours >= theirs + margin;
+#                with op "<=", ours <= theirs - margin
+#   group        targets that must hold together (e.g. recall with precision)
+#   proposed     true until a person confirms the threshold
+#
+# `success` holds the targets that say the project worked. Each iteration has its own, smaller
+# targets on the way there; an iteration closes when its own targets pass.
+# The metrics below are examples: replace them with the project's own.
+
+success:
+  - metric: task_accuracy              # at the level the customer judges
+    op: ">="
+    value: 0.80
+    proposed: true
+  - metric: task_accuracy
+    op: ">="
+    relative_to: baseline
+    margin: 0.10
+    proposed: true
+  - metric: recall_costly_class        # example of a pair that must hold together
+    op: ">="
+    value: 0.95
+    group: costly
+    proposed: true
+  - metric: precision_costly_class
+    op: ">="
+    value: 0.60
+    group: costly
+    proposed: true
+  - metric: cost_per_correct_answer_usd
+    op: "<="
+    value: 0.10
+    proposed: true
+
+current: iteration-1
+
+iterations:
+  iteration-1:
+    goal: "Walking skeleton: the whole flow works end to end on one real case"
+    targets:
+      - metric: end_to_end_runs          # the flow completes on the real case
+        op: ">="
+        value: 1
+        proposed: true
+      - metric: success_metrics_measured # every success metric has a first measurement
+        op: ">="
+        value: 1.0
+        proposed: true
